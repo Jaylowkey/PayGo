@@ -2395,10 +2395,14 @@
             
                 try {
                     const sysDoc = await getDoc(doc(db, "settings", "global"));
-                    if (sysDoc.exists() && sysDoc.data().isMaintenanceMode === true) {
+                    if (sysDoc.exists() && (
+                        sysDoc.data().isMaintenanceMode === true ||
+                        sysDoc.data().maintenanceMode === true
+                    )) {
                         const userDoc = await getDoc(doc(db, "users", user.uid));
-                        if (!userDoc.exists() || userDoc.data().role !== 'superadmin') {
-                            window.location.href = "manutencao.html"; return; 
+                        const role = String(userDoc.exists() ? (userDoc.data().role || '') : '').toLowerCase();
+                        if (!userDoc.exists() || !['admin', 'superadmin'].includes(role)) {
+                            window.location.href = "manutencao.html"; return;
                         }
                     }
             
