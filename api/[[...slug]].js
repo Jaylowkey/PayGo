@@ -17,7 +17,7 @@ import {
 // =========================================================
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 const WHATSAPP_NUMBER = process.env.WHATSAPP_SUPPORT_NUMBER || '258871002255';
-const SITE_URL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://paygo.co.mz';
+const SITE_URL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://paygo.website';
 const FROM_EMAIL = process.env.FROM_EMAIL || 'PayGo Moçambique <noreply@paygo.co.mz>';
 const BRAND_COLORS = {
   primary: '#2563eb',
