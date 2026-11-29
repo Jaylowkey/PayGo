@@ -17,7 +17,7 @@ messaging.onBackgroundMessage((payload) => {
   const data = payload.data || {};
   const title = notification.title || data.title || 'PayGo';
   const body = notification.body || data.body || 'Tem uma nova notificação.';
-  const link = data.link || notification?.click_action || 'https://www.paygo.co.mz/dashboard.html';
+  const link = data.link || notification?.click_action || 'https://paygo.website/dashboard.html';
 
   self.registration.showNotification(title, {
     body,
@@ -30,7 +30,7 @@ messaging.onBackgroundMessage((payload) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const link = event.notification?.data?.link || 'https://www.paygo.co.mz/dashboard.html';
+  const link = event.notification?.data?.link || 'https://paygo.website/dashboard.html';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
       for (const client of clientList) {
